@@ -79,5 +79,5 @@ def test_init_copy_true(tmp_path, monkeypatch):
     assert os.path.exists(cfg._path)
     # a top-level file and the subdirectories must have been copied
     assert os.path.exists(os.path.join(cfg._path, 'alpha_lyr_stis_010.csv'))
-    assert len(cfg.config[DATA.CAMERA]) == 3
+    assert len(cfg.config[DATA.CAMERA]) == 4
     assert 'SDSS/g' in cfg.recursive_groups(DATA.BANDPASS)
