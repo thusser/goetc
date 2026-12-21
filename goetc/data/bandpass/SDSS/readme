@@ -1,6 +1,4 @@
-SDSS ugriz filter curves from the SDSS imager filter set:
-http://www.sdss.org/dr3/instruments/imager/
-
-Response functions include the atmosphere at airmass 1.3 (point-source
-column), as used to define the SDSS photometric system.
-Source data: /data2/spexxyDATA/filters/SDSS (SDSS DR3).
+SDSS u'g'r'i'z' filter curves, filter only (no detector, telescope or atmosphere).
+Source: SVO Filter Profile Service, SLOAN/SDSS.{u,g,r,i,z}prime_filter (filters at the USNO 40-in),
+https://svo2.cab.inta-csic.es/theory/fps/
+The z' filter is a long-pass, its red cut-off comes from the detector QE.

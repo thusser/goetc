@@ -71,6 +71,13 @@ def test_vega_absolute_flux(config):
     assert flux == pytest.approx(3.5e-8, rel=0.1)
 
 
+@pytest.mark.parametrize('name', ['u', 'g', 'r', 'i', 'z'])
+def test_sdss_bandpass_is_filter_only(config, name):
+    # QE, telescope and atmosphere are applied by the simulation, so they must not be in the curve again. The former
+    # system response curves peaked below 0.5, the filters alone are above 0.75.
+    assert config.bandpass(f'SDSS/{name}').y.max() > 0.75
+
+
 def test_bandpass_apply_outside_range_is_zero(config):
     bp = config.bandpass('Bessel/V')
     spec = config.spectrum('G5 III')
