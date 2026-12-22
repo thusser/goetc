@@ -1,4 +1,4 @@
-name: FLI KL4040 BI
+name: FLI KL4040 FI
 pixel_size: 9.0
 # e-/ADU of the merged 16 bit image: 1x1 (mode 0), 2x2 (mode 2)
 gain: [1.0, 2.45]
@@ -6,7 +6,8 @@ gain: [1.0, 2.45]
 readout_noise: 3.7
 # per unbinned pixel at -10 degC, in ADU/s of 1x1 (0.08 e-/s)
 dark_current: 0.08
-# QE curve digitised from the FLI datasheet (+-2 %), no window or filter wheel included
-qe: FLI KL4040 BI
+# QE curve digitised from the FLI KL4040 FI datasheet (+-2 %), no window or filter wheel included.
+# No datasheet data below 360 and above 1000 nm, tapered to zero at 350 and 1100 nm.
+qe: FLI KL4040 FI
 # median of raw bias frames of MONET/N, 2026-12-18
 bias: [18, 81]
