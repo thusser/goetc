@@ -1,6 +1,7 @@
 """Tests for the simulation physics (Telescope, Camera, Sky, Simulation)."""
 
 import copy
+import math
 
 import astropy.units as u
 import numpy as np
@@ -8,7 +9,7 @@ import pytest
 from astropy.coordinates import Angle
 
 from conftest import run_sim
-from goetc.simulation import Camera, Sky, mag2flux
+from goetc.simulation import Camera, Sky, Telescope, mag2flux
 
 
 def test_mag2flux():
@@ -122,3 +123,9 @@ def test_sky_presets_produce_expected_ordering(config):
             for name in ('Göttingen', 'Sutherland (SAAO)', 'McDonald Observatory')}
     # darker sites give better S/N
     assert snrs['Sutherland (SAAO)'] > snrs['McDonald Observatory'] > snrs['Göttingen']
+
+
+def test_effective_area_uses_diameter():
+    """The aperture is a diameter: a 1 m telescope without obscuration and with full reflectivity has pi/4 m^2."""
+    tel = Telescope(name='test', aperture=1.0, focal_length=1000, reflectivity=100, obscuration=0)
+    assert tel.effective_area().to(u.m**2).value == pytest.approx(math.pi / 4.)

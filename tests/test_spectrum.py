@@ -63,6 +63,21 @@ def test_bandpass_vega_magnitude(config):
     assert float(bp.mag(vega)) == pytest.approx(0.03, abs=0.05)
 
 
+def test_vega_absolute_flux(config):
+    # Vega is about 3.5e-9 erg/s/cm^2/A at 550 nm (HST/STIS), i.e. 3.5e-8 erg/s/cm^2/nm. The file was once scaled by
+    # 10 too much, which the magnitude test above cannot see because it is independent of the flux scale.
+    vega = config.vega_spectrum()
+    flux = np.interp(550., vega.x.to(u.nm).value, vega.y.value)
+    assert flux == pytest.approx(3.5e-8, rel=0.1)
+
+
+@pytest.mark.parametrize('name', ['u', 'g', 'r', 'i', 'z'])
+def test_sdss_bandpass_is_filter_only(config, name):
+    # QE, telescope and atmosphere are applied by the simulation, so they must not be in the curve again. The former
+    # system response curves peaked below 0.5, the filters alone are above 0.75.
+    assert config.bandpass(f'SDSS/{name}').y.max() > 0.75
+
+
 def test_bandpass_apply_outside_range_is_zero(config):
     bp = config.bandpass('Bessel/V')
     spec = config.spectrum('G5 III')
